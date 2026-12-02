@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Documentation — Hillcrest Secondary School</title>
+  <meta name="description" content="COM 215 Internet Technologies project documentation for the Hillcrest Secondary School Website and School Management System: architecture, public website, portal roles, backend security and known issues.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="documentation.css">
+</head>
+<body>
+  <a class="skip-link" href="#doc-content">Skip to documentation</a>
+  <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
+
+  <header class="doc-header">
+    <a class="doc-brand" href="hillcrest.html">
+      <img src="hillcrest-logo.png" alt="Hillcrest School crest">
+      <span>Hillcrest Secondary<small>Project documentation</small></span>
+    </a>
+    <nav class="doc-nav" aria-label="Documentation">
+      <a href="hillcrest.html">School website</a>
+      <a href="documentation.html" aria-current="page">Documentation</a>
+      <a class="nav-portal" href="login.html">Portal login</a>
+    </nav>
+  </header>
+
+  <section class="doc-hero" id="top" aria-labelledby="doc-title">
+    <div class="doc-hero-inner">
+      <div>
+        <p class="hero-eyebrow">COM 215 · Internet Technologies</p>
+        <h1 id="doc-title">Hillcrest School <em>project documentation</em></h1>
+        <p class="lead">The complete story of the Hillcrest Secondary School website and management system — its architecture, public pages, role-based portal, cloud backend and security model, extracted from the group's 13-page project document.</p>
+        <div class="hero-actions">
+          <a class="doc-btn" href="#overview">Read the documentation <span aria-hidden="true">→</span></a>
+          <a class="doc-btn ghost" href="login.html">Open management portal</a>
+          <button class="doc-btn ghost" type="button" id="printBtn">Print / save PDF</button>
+        </div>
+        <div class="hero-meta">
+          <span><i></i>Group: The Crest Group</span>
+          <span><i></i>13 source pages</span>
+          <span><i></i>2 connected web interfaces</span>
+        </div>
+      </div>
+
+      <aside class="doc-cover" aria-label="Document summary">
+        <span class="cover-tag">COM 215</span>
+        <h2>Website &amp; School Management System</h2>
+        <p>System architecture, functional specification, role governance and cloud backend documentation.</p>
+        <div class="cover-rule"></div>
+        <div class="cover-facts">
+          <div><strong>13</strong><span>Document pages</span></div>
+          <div><strong>15</strong><span>Portal modules</span></div>
+          <div><strong>6</strong><span>User roles</span></div>
+          <div><strong>18</strong><span>Firestore collections</span></div>
+        </div>
+        <div class="cover-foot">
+          <img src="hillcrest-logo.png" alt="">
+          <span>Hillcrest Secondary School<br>Form 1 – Form 4 · Day &amp; boarding</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="doc-layout">
+    <aside class="doc-sidebar">
+      <div class="toc-card">
+        <p class="toc-title">On this page</p>
+        <ol class="toc">
+          <li><a href="#overview">Overview &amp; rationale</a></li>
+          <li><a href="#repository">Repository architecture</a></li>
+          <li><a href="#architecture">System &amp; data flow</a></li>
+          <li><a href="#public-site">Public website</a></li>
+          <li><a href="#portal">Portal &amp; role access</a></li>
+          <li><a href="#backend">Backend &amp; security</a></li>
+          <li><a href="#issues">Known issues</a></li>
+          <li class="toc-divider" aria-hidden="true"></li>
+          <li><a class="toc-extra" href="hillcrest.html">School website</a></li>
+          <li><a class="toc-extra" href="login.html">Portal sign-in</a></li>
+        </ol>
+      </div>
+      <div class="team-card">
+        <h3>The Crest Group</h3>
+        <p>Submitted for COM 215 — Internet Technologies.</p>
+        <ul>
+          <li>Daniel Ndung'u <span>P100/3780G/25</span></li>
+          <li>Erick Mwania <span>P100/3806G/25</span></li>
+          <li>James Kariuki <span>P100/3727G/25</span></li>
+          <li>Sylvia Wambua <span>P100/3818G/25</span></li>
+          <li>Lewis Babu <span>P100/3728G/25</span></li>
+        </ul>
+        <a class="doc-btn" href="hillcrest.html">Back to the school site</a>
+      </div>
+    </aside>
+
+    <main class="doc-content" id="doc-content">
+
+      <!-- ============ 1. OVERVIEW ============ -->
+      <section class="doc-section" id="overview">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 01</span>
+            <h2>Project overview &amp; strategic rationale</h2>
+          </div>
+          <span class="page-ref">p. 1–3</span>
+        </div>
+
+        <p class="lede">The Hillcrest Secondary School Website and School Management System is a unified web application for a Form 1 to Form 4 day and boarding secondary school in Kenya. It brings two connected interfaces into one repository: a public school website and an internal, role-based management portal.</p>
+
+        <div class="doc-sub" id="what-it-is">
+          <h3>What the project is about</h3>
+          <p>The public website, <code>hillcrest.html</code>, serves visitors, prospective applicants, families and teachers. The internal School Management Portal, <code>portal.html</code>, supports daily school operations. In its current development implementation both interfaces run as a local browser application backed by <code>localStorage</code> under the shared key <code>hillcrest_sms</code>, so admissions applications, contact inquiries and announcements flow directly between the public website and the portal.</p>
+          <p>Alongside the frontend, the repository includes complete configuration files, database security rules, storage security rules and serverless Cloud Functions designed for multi-user production deployment on Google Firebase.</p>
+        </div>
+
+        <div class="doc-sub" id="why-created">
+          <h3>Why the project was created</h3>
+          <p>Traditional secondary school administration often relies on disconnected paper registers, manual admission files, printed notice boards and separate fee ledgers. These manual processes slow communication between the school office and families, make it difficult to track pending applications or fee balances accurately, and create bottlenecks when publishing examination schedules or updating timetables.</p>
+          <p>The project demonstrates how standard web technologies — semantic markup, responsive styling, client-side JavaScript and cloud backend services — can unify external school communication and internal record management into one accessible, cohesive platform.</p>
+        </div>
+
+        <div class="doc-sub" id="importance">
+          <h3>Why an integrated system matters</h3>
+          <div class="card-grid">
+            <article class="card">
+              <span class="icon-chip gold">AD</span>
+              <h4>Online admissions &amp; inquiries</h4>
+              <p>Guardians submit applications with supporting PDF or image documents and immediately receive a unique reference number. Visitors can message the school office directly.</p>
+            </article>
+            <article class="card">
+              <span class="icon-chip">RC</span>
+              <h4>Centralised records</h4>
+              <p>Enrollment, teacher assignments, class streams, attendance, assessments, timetables, library inventory, transport routes and support staff in one structured system.</p>
+            </article>
+            <article class="card">
+              <span class="icon-chip maroon">KE</span>
+              <h4>Transparent fee tracking</h4>
+              <p>Invoices, payments and balances in Kenyan Shillings per academic term, with a family preview for statements and M-Pesa, card or eCitizen payments.</p>
+            </article>
+            <article class="card">
+              <span class="icon-chip gold">AN</span>
+              <h4>Instant announcements</h4>
+              <p>Notices published in the portal automatically appear on the public news board, keeping families and the community informed without physical notice boards.</p>
+            </article>
+            <article class="card">
+              <span class="icon-chip">RB</span>
+              <h4>Strict role accountability</h4>
+              <p>Six roles — Administrator, Teacher, Student, Parent or Guardian, Bursar or Accountant, and Librarian — see only the modules relevant to their duties.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="doc-sub" id="why-secondary">
+          <h3>Why a secondary school, not a university</h3>
+          <div class="card-grid">
+            <article class="card">
+              <span class="icon-chip maroon">GD</span>
+              <h4>Close guardian involvement</h4>
+              <p>Secondary students are minors whose progress, attendance, discipline, trips and fees are actively monitored by parents and guardians — reflected in guardian fields and a dedicated Parent role.</p>
+            </article>
+            <article class="card">
+              <span class="icon-chip gold">TM</span>
+              <h4>Predictable terms and classes</h4>
+              <p>A uniform three-term calendar, fixed class streams, daily roll-call and internal examinations let all fifteen modules work together without university-style faculty complexity.</p>
+            </article>
+            <article class="card">
+              <span class="icon-chip">LC</span>
+              <h4>Practical local accessibility</h4>
+              <p>Many local schools lack large IT budgets. A clean, fast, responsive system tailored to a secondary school shows how Internet technologies solve day-to-day administrative challenges.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 2. REPOSITORY ============ -->
+      <section class="doc-section" id="repository">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 02</span>
+            <h2>Repository structure &amp; file architecture</h2>
+          </div>
+          <span class="page-ref">p. 3–4</span>
+        </div>
+
+        <p>The repository separates the public website, the internal management portal, cloud security rules, backend serverless functions and automated verification tests into clear functional layers.</p>
+
+        <div class="file-group">
+          <h3>2.1 · Public website layer</h3>
+          <div class="file-grid">
+            <article class="file-card">
+              <code>hillcrest.html</code>
+              <p>The public entry point. Defines the semantic structure for the sticky navigation, hero, Teachers' Portal preview, Parent and Student Portal preview, About, Student Life gallery, Subjects, Online Admissions, News and Events, and Contact sections.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag gold">Public</span></div>
+            </article>
+            <article class="file-card">
+              <code>hillcrest.css</code>
+              <p>Visual presentation and responsive layout: the navy, maroon, chalk gold, mist and paper palette, font stacks, mobile navigation drawer, hero grid, hover effects, form error states and the back-to-top button.</p>
+              <div class="tags"><span class="tag">CSS</span><span class="tag gold">Responsive</span></div>
+            </article>
+            <article class="file-card">
+              <code>hillcrest.js</code>
+              <p>All public interactivity: mobile menu, contact and admission validation, family portal demo login and tabs, auto-advancing slideshow, announcement rendering, footer year and scroll-triggered back-to-top.</p>
+              <div class="tags"><span class="tag">JavaScript</span><span class="tag gold">Client-side</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="file-group">
+          <h3>2.2 · Management portal layer</h3>
+          <div class="file-grid">
+            <article class="file-card">
+              <code>portal.html</code>
+              <p>The internal application shell: split-screen sign-in, collapsible sidebar navigation, top bar with active role and user badge, dynamic workspace, modal container and toast notification banner.</p>
+              <div class="tags"><span class="tag">HTML</span><span class="tag maroon">Internal</span></div>
+            </article>
+            <article class="file-card">
+              <code>sms.css</code>
+              <p>Portal layout and styling across desktop, tablet and mobile: login screen, dark-navy sidebar, summary cards, toolbar search, scrollable data tables, status badges, modal forms and responsive drawers.</p>
+              <div class="tags"><span class="tag">CSS</span><span class="tag maroon">Internal</span></div>
+            </article>
+            <article class="file-card">
+              <code>sms.js</code>
+              <p>The core portal controller. Holds seed records for every module, enforces role-based navigation, renders all fifteen views, filters records by live search, toggles statuses, processes forms and persists updates.</p>
+              <div class="tags"><span class="tag">JavaScript</span><span class="tag maroon">Logic engine</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="file-group">
+          <h3>2.3 · Cloud infrastructure, security &amp; testing layer</h3>
+          <div class="file-grid">
+            <article class="file-card">
+              <code>firebase.json</code>
+              <p>Hosting rewrites to <code>hillcrest.html</code>, deployment ignores, references to Firestore, Storage and Functions, and local emulator ports for Auth, Firestore, Storage, Functions and Hosting.</p>
+              <div class="tags"><span class="tag">Config</span><span class="tag gold">Firebase</span></div>
+            </article>
+            <article class="file-card">
+              <code>firestore.rules</code>
+              <p>Server-side database access control across eighteen collections, verifying authentication and custom role tokens before permitting reads, creates, updates or deletes.</p>
+              <div class="tags"><span class="tag">Security</span><span class="tag maroon">18 collections</span></div>
+            </article>
+            <article class="file-card">
+              <code>storage.rules</code>
+              <p>Upload and access restrictions for student photos, admission attachments and staff records, validating file sizes and allowed media types.</p>
+              <div class="tags"><span class="tag">Security</span><span class="tag gold">Storage</span></div>
+            </article>
+            <article class="file-card">
+              <code>functions/index.js</code>
+              <p>Privileged Node.js 20 backend operations using the Firebase Admin SDK: user provisioning, admin role assignment, result publication, account suspension and audit logging.</p>
+              <div class="tags"><span class="tag">Node.js 20</span><span class="tag gold">Serverless</span></div>
+            </article>
+            <article class="file-card">
+              <code>.firebaserc.example</code> <code>firebase-config.example.js</code>
+              <p>Safe configuration templates for connecting a Firebase project without committing live credentials, alongside <code>.gitignore</code> and <code>SETUP.md</code> setup documentation.</p>
+              <div class="tags"><span class="tag">Templates</span><span class="tag">Docs</span></div>
+            </article>
+            <article class="file-card">
+              <code>package.json</code> <code>tests/static.test.js</code>
+              <p>Project scripts and automated Node.js tests that verify every entry-point and Firebase file exists, and that both JavaScript files parse without syntax errors.</p>
+              <div class="tags"><span class="tag">Node test</span><span class="tag gold">Verification</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 3. ARCHITECTURE ============ -->
+      <section class="doc-section" id="architecture">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 03</span>
+            <h2>System architecture &amp; data flow</h2>
+          </div>
+          <span class="page-ref">p. 4–5</span>
+        </div>
+
+        <p>The architecture is designed around two operational stages: a client-side local storage architecture for immediate browser execution and demonstration, and a cloud-based Firebase architecture for live multi-user production deployment.</p>
+
+        <div class="doc-sub" id="client-flow">
+          <h3>3.1 · Client-side data flow &amp; cross-page synchronisation</h3>
+          <div class="callout">
+            <p><strong>Shared storage.</strong> Both <code>hillcrest.html</code> and <code>portal.html</code> read from and write to a single shared JSON object in browser <code>localStorage</code> under <code>hillcrest_sms</code>. Portal login state is tracked separately under <code>hillcrest_session</code>, so actions on the public site appear immediately inside the portal.</p>
+          </div>
+          <div class="flow">
+            <div class="flow-step">
+              <div>
+                <h4>Online admissions flow</h4>
+                <p>An applicant completes the admissions form. <code>hillcrest.js</code> validates the required fields, generates a reference formatted <code>ADM-YYYY-XXXXXX</code>, stores the submission date and supporting document filename, prepends the entry with status <strong>Pending</strong>, and shows the reference number. The applicant then appears in the portal's Admissions table, where an administrator toggles <strong>Pending</strong> / <strong>Accepted</strong>.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div>
+                <h4>Contact inquiry flow</h4>
+                <p>The contact form checks that the name is present, the email contains <code>@</code> and a dot, and the message is at least 10 characters. Valid messages are saved with the current ISO date into the contacts array and appear in the portal's Contact Inbox.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div>
+                <h4>Announcement synchronisation</h4>
+                <p>An administrator publishes a notice with its title, target audience, date and <strong>Published</strong> status. When <code>hillcrest.html</code> loads, the announcements array is read and formatted news cards are prepended to the public News and School Updates grid.</p>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div>
+                <h4>Authentication &amp; session flow</h4>
+                <p>Portal sign-in validates the email and password against the selected role's demo credentials. Depending on <em>Remember session</em>, the active role is saved in <code>localStorage</code> or <code>sessionStorage</code>, unlocking the portal shell and filtering navigation to that role.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-sub" id="production">
+          <h3>3.2 · Production architecture: the Firebase ecosystem</h3>
+          <p>To support concurrent access by administrators, teachers, bursars, librarians, parents and students on separate devices, the repository defines a complete Firebase cloud architecture.</p>
+          <div class="layer-grid">
+            <article class="layer">
+              <span class="layer-no">Layer 01</span>
+              <h4>Authentication with custom claims</h4>
+              <p>Email and password sign-in through Firebase Authentication. Every account carries a server-assigned role claim — admin, teacher, student, parent, bursar or librarian — verified cryptographically rather than trusted from browser storage.</p>
+            </article>
+            <article class="layer">
+              <span class="layer-no">Layer 02</span>
+              <h4>Cloud Firestore</h4>
+              <p>Replaces localStorage with structured cloud document collections mirroring each operational module, enabling real-time synchronisation and fine-grained per-document privacy rules.</p>
+            </article>
+            <article class="layer">
+              <span class="layer-no">Layer 03</span>
+              <h4>Cloud Storage</h4>
+              <p>Stores student profile photographs, PDF or image admission documents, and staff files under strict size and file-type validation rules.</p>
+            </article>
+            <article class="layer">
+              <span class="layer-no">Layer 04</span>
+              <h4>Cloud Functions middleware</h4>
+              <p>Isolates sensitive administrative operations in server-side functions protected by Firebase App Check, so privileged actions run only in a trusted backend and generate permanent audit logs.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 4. PUBLIC SITE ============ -->
+      <section class="doc-section" id="public-site">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 04</span>
+            <h2>The public website · hillcrest.html</h2>
+          </div>
+          <span class="page-ref">p. 6–8</span>
+        </div>
+
+        <p>The public website is the school's digital front door. Every section is structured semantically and styled in <code>hillcrest.css</code> to guide visitors smoothly from institutional introduction to interactive portal previews, academic information, online admissions and direct contact.</p>
+
+        <div class="feature-list">
+          <div class="feature">
+            <div class="feature-no">4.1</div>
+            <div>
+              <h4>Site header &amp; navigation</h4>
+              <p>A sticky navy navigation bar with the Hillcrest crest and a responsive menu. On smaller screens a Menu button toggles the drawer, which closes automatically after selecting a link. Links jump to About, Parent portal, Teachers, School life, Subjects, Admissions, News, Events and Contact, with a highlighted Portal login button.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-no">4.2</div>
+            <div>
+              <h4>Hero section</h4>
+              <p>A welcome for a day and boarding school for Form 1 to Form 4. Deep navy gradient, subtle radial gold accent and framed entrance photography support the headline, lead summary, primary admission call-to-action and highlight badges for programmes, clubs and co-curricular activities.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-no">4.3</div>
+            <div>
+              <h4>Teachers' Portal preview</h4>
+              <p>A staff workspace preview for meetings, notices and school dates. The left panel holds a staff welcome card, next meeting reminder and a staff portal button. The right panel shows a Staff Essentials dashboard with 4 updates, upcoming meetings (Tuesday 3:30 pm whole-school staff meeting and Thursday 4:00 pm department planning), notices and reminders (Form 3 marks due Friday 5:00 pm, Parents' day briefing, duty roster updates) and quick links for resources, leave requests and the staff directory.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-no">4.4</div>
+            <div>
+              <h4>Parent &amp; Student Portal preview</h4>
+              <p><strong>Family sign-in:</strong> accepts an admission number or email (for example HC-2024-018) plus a password or PIN, validates the fields and scrolls to the dashboard. <strong>Interactive demo dashboard:</strong> a sample account for Amara N. Wanjiku (Form 3 East) with an Account up to date badge, a KES 18,500 Term 1 2027 balance due 4 January 2027, a Pay fees button (M-Pesa, card or eCitizen), quick actions for statements, trips and records, and a recent statement of tuition, payments and transport. <strong>Tabs and contacts:</strong> Overview (next payment, 96% attendance, last office update), Trips (Science Centre visit, KES 2,500, debate trip) and Student Records (discipline, wellbeing, achievements), plus eCitizen payment notice and Finance and Admissions Secretary contact cards.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-no">4.5</div>
+            <div>
+              <h4>About our school</h4>
+              <p>Hillcrest's commitment to academic results, character development, small class sizes, prompt marking and regular parent communication, backed by five institutional facts: Form 1–4 day and boarding enrollment, a 1:25 teacher-to-student ratio, 8 clubs from debate to robotics, co-curricular sports and clubs, and character leadership and wellbeing.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-no">4.6</div>
+            <div>
+              <h4>Student Life &amp; community slideshow</h4>
+              <p>An interactive gallery that advances automatically every five seconds through six captioned campus photographs: the courtyard gathering, the football team huddle, students in uniform, swimming and aquatics, inclusive swimming sessions and the school buses. Hovering pauses autoplay; arrows and dynamically generated dots allow manual navigation.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-no">4.7</div>
+            <div>
+              <h4>Subjects</h4>
+              <p>Four illustrated academic areas: <strong>Sciences</strong> (Biology, Chemistry, Physics with weekly lab sessions), <strong>Languages</strong> (English, Kiswahili, French with a daily reading hour), <strong>Humanities</strong> (History, Geography, Religious Studies) and <strong>Mathematics and ICT</strong> (Mathematics, Computer Studies and an introductory coding club).</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-no">4.8</div>
+            <div>
+              <h4>Online admissions</h4>
+              <p>A three-step guide (complete the application, admissions review, receive a decision) paired with a working form: student full name, date of birth, gender, target class Form 1–4, previous school, guardian or parent name, phone, email and an optional PDF or image file. Submission validates the inputs, stores the record, resets the form and displays the generated reference number.</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-no">4.9</div>
+            <div>
+              <h4>News, events &amp; contact</h4>
+              <p><strong>News and updates:</strong> date-badged cards for Term 1 reminders and Parents' day, with newly published portal announcements prepended automatically. <strong>Events calendar:</strong> Term 1 opening on 4 January, Parents' day on 12 February and Inter-house sports on 20 March. <strong>Contact:</strong> postal, email and telephone details alongside a validated inquiry form that saves to the portal's Contact Inbox.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5. PORTAL ============ -->
+      <section class="doc-section" id="portal">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 05</span>
+            <h2>Management portal &amp; role-based permissions</h2>
+          </div>
+          <span class="page-ref">p. 8–10</span>
+        </div>
+
+        <p><code>portal.html</code> and <code>sms.js</code> provide a dedicated operational workspace. Opening the portal shows a split-screen login with Hillcrest branding on the left and the sign-in form on the right. Choosing a Demo role fills in that role's email and password; users can reveal the password or check <em>Remember session</em> before signing in.</p>
+
+        <div class="doc-sub" id="rbac">
+          <h3>5.1 · How role-based access control works</h3>
+          <div class="callout navy">
+            <p><strong>Dynamic permissions.</strong> On sign-in, <code>sms.js</code> evaluates the active role through <code>applyRoleNavigation()</code> and <code>defaultViewForRole()</code>. Sidebar buttons are hidden when the role lacks permission, the top bar shows the active portal title, and the user lands on their primary view. <code>bindToolbar()</code> restricts record-creation <em>+ Add</em> buttons to administrators only.</p>
+          </div>
+        </div>
+
+        <div class="doc-sub" id="roles">
+          <h3>5.2 · The six portal roles</h3>
+          <div class="role-grid">
+            <article class="role-card" style="--role:#8c1d2c">
+              <div class="role-head">
+                <span class="role-avatar">A</span>
+                <div><h4>Administrator</h4><span>Full access</span></div>
+              </div>
+              <div class="credential"><span>Demo email</span><code>admin@hillcrest.school</code><span>Password</span><code>admin123</code></div>
+              <p>Lands on the Overview dashboard with unrestricted access to all fifteen modules. Only administrators can open modal forms to register students, teachers, classes, fee invoices, books, vehicles and support staff, toggle admissions, and update school settings.</p>
+              <div class="role-meta"><span class="tag">Overview</span><span class="tag">All 15 modules</span><span class="tag">Settings</span></div>
+            </article>
+
+            <article class="role-card" style="--role:#1f4a7a">
+              <div class="role-head">
+                <span class="role-avatar">T</span>
+                <div><h4>Teacher</h4><span>Teaching staff</span></div>
+              </div>
+              <div class="credential"><span>Demo email</span><code>teacher@hillcrest.school</code><span>Password</span><code>teacher123</code></div>
+              <p>Lands directly on Attendance. Teachers mark daily class attendance, view student profiles, check their teaching timetable, manage examination schedules and publication status, and read announcements — while financial and administrative modules stay hidden.</p>
+              <div class="role-meta"><span class="tag">Attendance</span><span class="tag">Examinations</span><span class="tag">Timetable</span><span class="tag">Announcements</span><span class="tag">Students</span></div>
+            </article>
+
+            <article class="role-card" style="--role:#2f6b4f">
+              <div class="role-head">
+                <span class="role-avatar">S</span>
+                <div><h4>Student</h4><span>Learner</span></div>
+              </div>
+              <div class="credential"><span>Demo email</span><code>student@hillcrest.school</code><span>Password</span><code>student123</code></div>
+              <p>Lands on Examinations. Students check upcoming assessment dates and published statuses, view their weekly class timetable and rooms, and read school announcements.</p>
+              <div class="role-meta"><span class="tag">Examinations</span><span class="tag">Timetable</span><span class="tag">Announcements</span></div>
+            </article>
+
+            <article class="role-card" style="--role:#8a5a12">
+              <div class="role-head">
+                <span class="role-avatar">P</span>
+                <div><h4>Parent / Guardian</h4><span>Family access</span></div>
+              </div>
+              <div class="credential"><span>Demo email</span><code>parent@hillcrest.school</code><span>Password</span><code>parent123</code></div>
+              <p>Lands on Students. Guardians monitor enrollment details, review attendance records, track examination schedules, inspect fee invoices and outstanding balances, and stay updated on announcements.</p>
+              <div class="role-meta"><span class="tag">Students</span><span class="tag">Attendance</span><span class="tag">Examinations</span><span class="tag">Fees</span><span class="tag">Announcements</span></div>
+            </article>
+
+            <article class="role-card" style="--role:#0f6b72">
+              <div class="role-head">
+                <span class="role-avatar">B</span>
+                <div><h4>Bursar / Accountant</h4><span>Finance office</span></div>
+              </div>
+              <div class="credential"><span>Demo email</span><code>bursar@hillcrest.school</code><span>Password</span><code>bursar123</code></div>
+              <p>Lands directly on Fees. Finance personnel inspect invoiced amounts, payments received and remaining balances in Kenyan Shillings while staying informed of school-wide announcements.</p>
+              <div class="role-meta"><span class="tag">Fees</span><span class="tag">Announcements</span></div>
+            </article>
+
+            <article class="role-card" style="--role:#5b3a86">
+              <div class="role-head">
+                <span class="role-avatar">L</span>
+                <div><h4>Librarian</h4><span>Library desk</span></div>
+              </div>
+              <div class="credential"><span>Demo email</span><code>librarian@hillcrest.school</code><span>Password</span><code>library123</code></div>
+              <p>Lands directly on Library. Library staff monitor the catalogue, subject categories, total copies and available copies while viewing school notices.</p>
+              <div class="role-meta"><span class="tag">Library</span><span class="tag">Announcements</span></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="doc-sub" id="modules">
+          <h3>5.3 · The fifteen operational modules</h3>
+          <div class="module-grid">
+            <article class="module"><h4>Overview</h4><p>Four live summary cards for total students, teaching staff, active classes and pending admissions, plus Recent Activity and School Snapshot panels.</p></article>
+            <article class="module"><h4>Students</h4><p>Searchable directory of admission number, full name, class stream, gender and status, with an administrator form to enrol students.</p></article>
+            <article class="module"><h4>Teachers</h4><p>Staff number, name, subjects taught, department and status, with an administrator form to add teachers.</p></article>
+            <article class="module"><h4>Admissions</h4><p>Applications from the public form — reference, applicant, target class, email and status. Clicking a badge toggles Pending and Accepted.</p></article>
+            <article class="module"><h4>Classes</h4><p>Class streams such as Form 3 East and Form 2 West, assigned class teachers, student counts and active status.</p></article>
+            <article class="module"><h4>Attendance</h4><p>Select a class and date, mark each student Present, Absent or Late, and save the daily register.</p></article>
+            <article class="module"><h4>Examinations</h4><p>Assessments by exam ID, name, class and date, with an interactive control that toggles Draft and Published.</p></article>
+            <article class="module"><h4>Fees</h4><p>Invoices by ID, student, term and amount in KES, with calculated balance and Paid, Part paid or Outstanding status.</p></article>
+            <article class="module"><h4>Timetable</h4><p>The weekly lesson schedule by class, weekday, time period, subject, teacher and classroom.</p></article>
+            <article class="module"><h4>Library</h4><p>Catalogue of book ID, title, category, total copies, available copies and availability status.</p></article>
+            <article class="module"><h4>Transport</h4><p>Vehicles by ID, name, route, driver, seating capacity and active status.</p></article>
+            <article class="module"><h4>Staff</h4><p>Non-teaching administrative and support staff by staff ID, name, department, designation and status.</p></article>
+            <article class="module"><h4>Announcements</h4><p>Published notices by title, audience (whole school, parents, teachers or students), date and status — synced to the public website.</p></article>
+            <article class="module"><h4>Contact Inbox</h4><p>Visitor messages from the public contact form: sender name, email, message body and date received.</p></article>
+            <article class="module"><h4>Settings</h4><p>School name, academic year, current term and official school email — editable by administrators.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 6. BACKEND ============ -->
+      <section class="doc-section" id="backend">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 06</span>
+            <h2>Backend architecture, security rules &amp; governance</h2>
+          </div>
+          <span class="page-ref">p. 11–13</span>
+        </div>
+
+        <p>A live school system needs server-enforced security so that students, parents or unauthorised visitors cannot alter grades, view confidential records or bypass role permissions. The repository implements a complete Google Firebase backend of Cloud Functions, Cloud Firestore rules and Cloud Storage rules.</p>
+
+        <div class="doc-sub" id="backend-layers">
+          <h3>6.1 · The three coordinated security layers</h3>
+          <div class="layer-grid">
+            <article class="layer">
+              <span class="layer-no">Verified role tokens</span>
+              <h4>Custom claims</h4>
+              <p>On login, the server attaches a signed claim specifying the user's role. Because it is issued by the backend, a user cannot spoof or elevate their role from the browser.</p>
+            </article>
+            <article class="layer">
+              <span class="layer-no">Rules on every request</span>
+              <h4>Database &amp; storage rules</h4>
+              <p>Every read or write is evaluated against <code>firestore.rules</code> and <code>storage.rules</code> on Google's servers before any data is returned or saved.</p>
+            </article>
+            <article class="layer">
+              <span class="layer-no">Trusted execution</span>
+              <h4>Privileged Cloud Functions</h4>
+              <p>High-impact administrative tasks are blocked from direct browser changes and routed through server-side functions that verify admin status and record an immutable audit log.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="doc-sub" id="functions">
+          <h3>6.2 · Privileged Cloud Functions</h3>
+          <p>Built on Node.js 20 and Firebase Functions v2, <code>functions/index.js</code> defines four callable functions. Each enforces Firebase App Check (<code>enforceAppCheck: true</code>) and runs <code>requireAdmin(request)</code> to verify the caller's admin role.</p>
+          <div class="fn-grid">
+            <article class="fn">
+              <code>provisionUser</code>
+              <p>Creates a new Firebase Authentication user with email, password, display name and optional phone, assigns a non-admin role claim (teacher, student, parent, bursar or librarian), saves the profile in <code>users</code> and writes an audit entry.</p>
+            </article>
+            <article class="fn">
+              <code>assignAdminRole</code>
+              <p>Lets an existing administrator promote a user (by <code>uid</code>) to administrator, setting the custom claim to <code>role: admin</code>, updating the <code>users</code> document and logging the event in <code>auditLogs</code>.</p>
+            </article>
+            <article class="fn">
+              <code>publishResults</code>
+              <p>Updates an examination document to <strong>Published</strong> or <strong>Draft</strong>, recording the server timestamp (<code>publishedAt</code>) and administrator UID (<code>publishedBy</code>), followed by an audit entry.</p>
+            </article>
+            <article class="fn">
+              <code>updateAccountStatus</code>
+              <p>Disables or re-enables a Firebase Authentication account (<code>disabled: true/false</code>), synchronises the <code>active</code> flag in <code>users</code> and logs the change.</p>
+            </article>
+            <article class="fn">
+              <code>audit()</code>
+              <p>Invoked by every privileged function to record the action name, target identifier, details, <code>actorUid</code>, <code>actorRole</code> and server timestamp in the <code>auditLogs</code> collection.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="doc-sub" id="firestore-rules">
+          <h3>6.3 · Cloud Firestore security rules</h3>
+          <p>The rules define access permissions across eighteen collections, grouped by sensitivity and function.</p>
+
+          <div class="rule-block">
+            <h4>Public intake &amp; configuration</h4>
+            <p>Anyone may create admission applications and contact inquiries; only administrators may read, update or delete them. School settings are publicly readable and administrator-writable.</p>
+            <div class="pill-row"><span class="pill gold">admissions</span><span class="pill gold">contacts</span><span class="pill">schoolSettings</span></div>
+          </div>
+
+          <div class="rule-block">
+            <h4>User accounts</h4>
+            <p>Authenticated users may read only their own <code>users</code> document, while administrators can create, read, update and delete any user record.</p>
+            <div class="pill-row"><span class="pill">users</span></div>
+          </div>
+
+          <div class="rule-block">
+            <h4>Privacy-scoped student, result &amp; fee data</h4>
+            <p>Student records are readable by administrators, teachers, the matching student (<code>resource.data.userId == request.auth.uid</code>) or linked parents in <code>parentUserIds</code>, and writable only by administrators. Results follow the same read scope; administrators and teachers may create or update them, with deletion restricted to administrators. Fees are readable by administrators, bursars, the matching student or linked parents, and written by administrators and bursars.</p>
+            <div class="pill-row"><span class="pill maroon">students</span><span class="pill maroon">results</span><span class="pill maroon">fees</span></div>
+          </div>
+
+          <div class="rule-block">
+            <h4>Academic &amp; campus collections</h4>
+            <p>Signed-in users can read teacher rosters, classes, examinations, announcements, library books, transport routes and timetables. Administrators and teachers manage attendance, examinations and announcements. Administrators and librarians manage library inventory and <code>borrowRecords</code> (which students can also read). Confidential non-teaching staff records are readable and writable only by administrators.</p>
+            <div class="pill-row"><span class="pill">teachers</span><span class="pill">classes</span><span class="pill">attendance</span><span class="pill">examinations</span><span class="pill">announcements</span><span class="pill">library</span><span class="pill">borrowRecords</span><span class="pill">transport</span><span class="pill">staff</span><span class="pill">timetable</span></div>
+          </div>
+
+          <div class="rule-block">
+            <h4>Immutable audit logs</h4>
+            <p>Signed-in users and backend functions can create log entries and administrators can read them, but update and delete are permanently blocked (<code>allow update, delete: if false</code>) so history cannot be altered or erased.</p>
+            <div class="pill-row"><span class="pill maroon">auditLogs</span><span class="pill gold">append-only</span></div>
+          </div>
+        </div>
+
+        <div class="doc-sub" id="storage-rules">
+          <h3>6.4 · Cloud Storage security rules</h3>
+          <div class="file-grid">
+            <article class="file-card">
+              <code>/student-photos/</code>
+              <p>Readable by any signed-in user; writable only by administrators for image files smaller than 5 MB.</p>
+              <div class="tags"><span class="tag">image/*</span><span class="tag">≤ 5 MB</span><span class="tag maroon">admin write</span></div>
+            </article>
+            <article class="file-card">
+              <code>/admissions/</code>
+              <p>Open for public upload during online applications, restricted to PDF or image files under 10 MB. After upload, only administrators can read, update or delete.</p>
+              <div class="tags"><span class="tag">application/pdf</span><span class="tag">image/*</span><span class="tag">≤ 10 MB</span></div>
+            </article>
+            <article class="file-card">
+              <code>/staff/</code>
+              <p>Read and write access restricted exclusively to administrators.</p>
+              <div class="tags"><span class="tag maroon">admin only</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7. ISSUES ============ -->
+      <section class="doc-section" id="issues">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Section 07</span>
+            <h2>Known codebase issues &amp; technical debt</h2>
+          </div>
+          <span class="page-ref">p. 13</span>
+        </div>
+
+        <div class="callout maroon">
+          <p>Before deploying the repository to a live production server or running automated verification tests, the source-level items below should be addressed.</p>
+        </div>
+
+        <article class="issue">
+          <span class="tag maroon">Structure</span>
+          <h4>Duplicate hero elements in hillcrest.html</h4>
+          <p>Inside the Teachers' Portal section, hero elements (<code>hero-eyebrow</code>, the secondary <code>h1</code> and <code>hero-actions</code>) are nested inside the teacher-dashboard container, while the <code>hero-highlights</code> block sits inside the Parent and Student Portal dashboard. These should be consolidated inside the top hero section.</p>
+        </article>
+
+        <article class="issue">
+          <span class="tag maroon">Script</span>
+          <h4>Duplicate footer script &amp; interleaved form listeners in hillcrest.js</h4>
+          <p>The footer copyright year assignment runs twice, and lines between the <code>portalForm</code> and <code>admissionForm</code> submit handlers are interleaved. The listeners should be separated into independent blocks.</p>
+        </article>
+
+        <article class="issue">
+          <span class="tag gold">Verification</span>
+          <h4>Text &amp; identifier typos from source extraction</h4>
+          <p>Several identifiers need checking against the live files — such as <code>ument.getElementById</code> instead of <code>document.getElementById</code> in <code>hillcrest.js</code>, <code>removeltem</code> instead of <code>removeItem</code> in <code>sms.js</code>, and missing leading characters on CSS class selectors in <code>hillcrest.css</code> — to ensure clean execution and passing static tests.</p>
+        </article>
+
+        <article class="issue">
+          <span class="tag maroon">Bug</span>
+          <h4>Class filtering in the attendance register</h4>
+          <p><code>renderAttendance()</code> currently displays all students in <code>data.students</code> regardless of the class stream selected, and maps saved records by table row index. Filtering students by the selected <code>className</code> will ensure accurate attendance across multiple classes.</p>
+        </article>
+
+        <div class="callout">
+          <p><strong>End of documentation.</strong> This page was compiled from the group's 13-page COM 215 project report for the Hillcrest Secondary School Website &amp; School Management System. Return to the <a href="hillcrest.html">school website</a> or sign in to the <a href="login.html">management portal</a>.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="doc-footer">
+    <div class="doc-footer-inner">
+      <div class="crest">
+        <img src="hillcrest-logo.png" alt="Hillcrest School crest">
+        <div>Hillcrest Secondary School<br><span style="font:600 .78rem var(--body);color:#93a5bf">Project documentation · COM 215</span></div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="hillcrest.html">School website</a>
+        <a href="documentation.html">Documentation</a>
+        <a href="login.html">Portal login</a>
+        <a href="#top">Back to top</a>
+      </nav>
+      <p>© <span id="docYear"></span> The Crest Group</p>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" id="toTop" aria-label="Back to top">↑ <span>Top</span></a>
+
+  <script src="documentation.js"></script>
+</body>
+</html>
